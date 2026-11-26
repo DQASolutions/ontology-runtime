@@ -1,0 +1,31 @@
+{
+  "name": "ontology-runtime-workspace",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Source of @dqa-ai-solutions/ontology-runtime. The ontology on a server: createOntology and the write gate, storage adapters and file stores, loaders that read packs, functions and rule stores from disk, governance, the rule registry. Re-exports @dqa-ai-solutions/core-runtime.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "workspaces": [
+    "ontology/*",
+    "examples/*"
+  ],
+  "scripts": {
+    "build": "turbo build",
+    "test": "turbo test",
+    "lint": "turbo lint",
+    "clean": "turbo clean && rm -rf node_modules"
+  },
+  "devDependencies": {
+    "turbo": "^2.3.0",
+    "typescript": "^5.9.3",
+    "@dqa-ai-solutions/core-runtime": "^0.2.0"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "packageManager": "npm@10.9.2",
+  "optionalDependencies": {
+    "@rollup/rollup-linux-x64-gnu": "4.68.5",
+    "@rolldown/binding-linux-x64-gnu": "1.2.19"
+  }
+}

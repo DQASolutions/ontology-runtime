@@ -1,0 +1,51 @@
+{
+  "name": "@dqa-ai-solutions/ontology-runtime",
+  "version": "0.2.0",
+  "description": "The ontology on a server: createOntology and the write gate, storage adapters and file stores, loaders that read packs, functions and rule stores from disk, governance, the rule registry. Re-exports @dqa-ai-solutions/core-runtime.",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DQASolutions/ontology-runtime.git",
+    "directory": "ontology/ontology-runtime"
+  },
+  "homepage": "https://github.com/DQASolutions/ontology-runtime#readme",
+  "bugs": {
+    "url": "https://github.com/DQASolutions/ontology-runtime/issues"
+  },
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./rule-registry/migrations/*": "./dist/rule-registry/migrations/*",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p . && node ../../scripts/copy-assets.mjs ontology-runtime",
+    "test": "vitest run --passWithNoTests",
+    "lint": "tsc --noEmit && tsc -p tsconfig.check.json",
+    "clean": "rm -rf dist"
+  },
+  "dependencies": {
+    "@dqa-ai-solutions/ontology-sdk": "^5.14.2",
+    "@dqa-ai-solutions/ontology-loader": "^0.1.0",
+    "@dqa-ai-solutions/ontology-storage": "^0.1.0",
+    "@dqa-ai-solutions/ontology-governance": "^5.2.1",
+    "@dqa-ai-solutions/module-rule-registry": "^5.7.3"
+  },
+  "peerDependencies": {
+    "@dqa-ai-solutions/core-runtime": "^0.2.0"
+  },
+  "devDependencies": {
+    "@dqa-ai-solutions/core-runtime": "^0.2.0",
+    "@types/node": "^25.3.5",
+    "typescript": "^5.9.3",
+    "vitest": "^4.0.18"
+  }
+}
